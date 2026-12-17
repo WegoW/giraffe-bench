@@ -560,19 +560,6 @@ h2 {
   color: #9b8a75;
 }
 
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 4px;
-  color: var(--gold);
-  font-size: 0.9rem;
-  font-weight: 650;
-  transition: gap 0.2s ease, color 0.2s ease;
-}
-.card-link:hover { gap: 12px; color: var(--gold-soft); }
 
 /* ---------- Comparison table ---------- */
 
