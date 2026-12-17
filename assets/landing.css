@@ -384,6 +384,10 @@ h2 {
   object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.thumb img.contain {
+  object-fit: contain;
+  background: #0d0906;
+}
 .card:hover .thumb img { transform: scale(1.035); }
 
 .thumb::after {
