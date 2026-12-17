@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c89a6a">
+  <title>Giraffa camelopardalis — The Long Walk</title>
+  <meta name="description" content="An interactive, fully procedural three.js study of a walking giraffe in the golden-hour savanna.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-kicker">Savanna Studies · Nº 01</div>
+      <div class="loader-title">Giraffa <em>camelopardalis</em></div>
+      <div class="loader-track"><i></i></div>
+      <div class="loader-note">Preparing the last light</div>
+    </div>
+  </div>
+
+  <canvas id="scene" aria-label="A realistic 3D giraffe walking through a golden-hour savanna"></canvas>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="brand">
+    <div class="kicker"><span class="kicker-dot"></span>Savanna Studies <span class="num">— Nº 01</span></div>
+    <h1>Giraffa <em>camelopardalis</em></h1>
+    <p class="sub">A study in light, proportion &amp; the long walk.</p>
+  </header>
+
+  <aside class="stamp" aria-label="Scene information">
+    <div class="stamp-time">17:42</div>
+    <div class="stamp-rule"></div>
+    <div class="stamp-label">Golden hour</div>
+    <div class="stamp-small">Dry season · 5.7 m</div>
+  </aside>
+
+  <p class="hint" id="hint">Drag to orbit <span>·</span> Scroll to zoom <span>·</span> <kbd>Space</kbd> to pause</p>
+
+  <footer class="dock" role="group" aria-label="Viewing controls">
+    <nav class="views" aria-label="Camera views">
+      <button type="button" class="view-btn is-active" data-view="tracking" aria-pressed="true"><span class="idx">01</span>Tracking</button>
+      <button type="button" class="view-btn" data-view="profile" aria-pressed="false"><span class="idx">02</span>Profile</button>
+      <button type="button" class="view-btn" data-view="portrait" aria-pressed="false"><span class="idx">03</span>Portrait</button>
+      <button type="button" class="view-btn" data-view="low" aria-pressed="false"><span class="idx">04</span>Low angle</button>
+    </nav>
+    <div class="dock-sep" aria-hidden="true"></div>
+    <div class="transport">
+      <label class="pace" for="pace">
+        <span class="pace-label">Pace</span>
+        <input id="pace" type="range" min="0.35" max="1.65" step="0.05" value="1" aria-label="Walking pace">
+        <output id="paceOut" for="pace">1.0×</output>
+      </label>
+      <button type="button" id="pauseBtn" class="pause-btn" aria-label="Pause walking" aria-pressed="false">
+        <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="2.4" width="3.2" height="11.2" rx="1"/><rect x="9.6" y="2.4" width="3.2" height="11.2" rx="1"/></svg>
+        <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.3 2.3c0-.7.8-1.2 1.4-.8l8.1 5.7c.5.4.5 1.2 0 1.6l-8.1 5.7c-.6.4-1.4 0-1.4-.8V2.3z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div id="webgl-error" class="fatal" hidden>
+    <strong>WebGL is unavailable.</strong>
+    <span>Please open this page in a recent desktop or mobile browser with hardware acceleration enabled.</span>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="src/util.js"></script>
+  <script src="src/textures.js"></script>
+  <script src="src/giraffe.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

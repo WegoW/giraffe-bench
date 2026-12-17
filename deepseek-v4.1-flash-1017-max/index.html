@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Giraffa — Savanna Study</title>
+  <style>
+    :root {
+      --ivory: #f2e9d8;
+      --ink: #211b14;
+      --clay: #b56f42;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #1f1c17;
+      color: var(--ivory);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #scene:active { cursor: grabbing; }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse at 50% 43%, transparent 50%, rgba(12, 9, 5, .12) 76%, rgba(9, 7, 4, .38) 100%);
+    }
+    .grade {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(255, 190, 118, .11) 0%, rgba(255, 185, 120, 0) 43%, rgba(64, 92, 98, .06) 100%);
+      mix-blend-mode: soft-light;
+    }
+    .grain {
+      position: fixed;
+      inset: -30%;
+      z-index: 4;
+      pointer-events: none;
+      opacity: .055;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+      animation: grainShift 1.2s steps(3) infinite;
+    }
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(2%, -1%); }
+      66% { transform: translate(-1%, 2%); }
+      100% { transform: translate(1%, 1%); }
+    }
+
+    .masthead {
+      position: fixed;
+      z-index: 10;
+      top: clamp(22px, 4vw, 46px);
+      left: clamp(22px, 4vw, 52px);
+      pointer-events: none;
+      text-shadow: 0 1px 22px rgba(22, 16, 9, .3);
+      opacity: 0;
+      animation: reveal 1.4s cubic-bezier(.2,.7,.2,1) .75s forwards;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(248, 238, 219, .7);
+      margin-bottom: 13px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 1px;
+      background: rgba(244, 229, 202, .6);
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4.2vw, 55px);
+      line-height: .9;
+      letter-spacing: -.025em;
+      color: #f8efdf;
+    }
+    h1 em {
+      font-weight: 400;
+      color: #e4bd8f;
+    }
+    .subtitle {
+      margin-top: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(12px, 1.3vw, 15px);
+      letter-spacing: .015em;
+      color: rgba(245, 234, 215, .73);
+    }
+
+    .specimen {
+      position: fixed;
+      z-index: 10;
+      right: clamp(22px, 4vw, 52px);
+      top: clamp(26px, 4vw, 50px);
+      text-align: right;
+      pointer-events: none;
+      opacity: 0;
+      animation: reveal 1.4s cubic-bezier(.2,.7,.2,1) 1s forwards;
+      text-shadow: 0 1px 18px rgba(22, 16, 9, .3);
+    }
+    .specimen .label {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(248, 238, 219, .58);
+    }
+    .specimen .line {
+      width: 100%;
+      height: 1px;
+      background: rgba(248, 238, 219, .24);
+      margin: 9px 0 11px auto;
+    }
+    .specimen .value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      letter-spacing: .02em;
+      color: rgba(248, 238, 219, .87);
+    }
+    .specimen .latin {
+      margin-top: 4px;
+      font-size: 9px;
+      font-style: italic;
+      letter-spacing: .06em;
+      color: rgba(248, 238, 219, .48);
+    }
+
+    .footer {
+      position: fixed;
+      z-index: 10;
+      bottom: clamp(20px, 3vw, 36px);
+      left: clamp(22px, 4vw, 52px);
+      right: clamp(22px, 4vw, 52px);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      opacity: 0;
+      animation: reveal 1.4s cubic-bezier(.2,.7,.2,1) 1.25s forwards;
+      text-shadow: 0 1px 16px rgba(19, 14, 8, .4);
+    }
+    .hint {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      color: rgba(247, 236, 217, .6);
+    }
+    .mouse {
+      width: 14px;
+      height: 21px;
+      border: 1px solid rgba(247, 236, 217, .48);
+      border-radius: 7px;
+      position: relative;
+    }
+    .mouse::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 4px;
+      border-radius: 1px;
+      background: rgba(247, 236, 217, .65);
+      left: 5px;
+      top: 4px;
+      animation: wheel 1.8s ease-in-out infinite;
+    }
+    @keyframes wheel {
+      0%, 100% { transform: translateY(0); opacity: .7; }
+      45% { transform: translateY(4px); opacity: .2; }
+      55% { transform: translateY(4px); opacity: .2; }
+    }
+    .coordinates {
+      text-align: right;
+      font-size: 8px;
+      line-height: 1.7;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(247, 236, 217, .47);
+    }
+    .coordinates b {
+      display: block;
+      color: rgba(247, 236, 217, .7);
+      font-weight: 600;
+      letter-spacing: .23em;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: #1b1813;
+      transition: opacity 1.1s ease, visibility 1.1s;
+    }
+    .loader.done {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-inner {
+      text-align: center;
+      transform: translateY(-2vh);
+    }
+    .loader-sun {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 24px;
+      border: 1px solid rgba(221, 183, 133, .55);
+      border-radius: 50%;
+      position: relative;
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    .loader-sun::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: #c8824e;
+      box-shadow: 0 0 24px rgba(200, 130, 78, .6);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .65; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .loader-word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      letter-spacing: .06em;
+      color: #eddfc9;
+    }
+    .loader-word span {
+      display: block;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(232, 213, 183, .45);
+      margin-top: 12px;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hint-touch { display: none; }
+    @media (pointer: coarse) {
+      .hint-desktop { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    @media (max-width: 720px) {
+      .specimen { display: none; }
+      .subtitle { max-width: 220px; }
+      .footer { align-items: center; }
+      .coordinates { display: none; }
+      .hint { font-size: 7px; letter-spacing: .17em; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="A computer-generated adult giraffe walking across a golden savanna at sunset"></canvas>
+
+  <div class="grade"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="masthead">
+    <div class="eyebrow">Field study &nbsp;·&nbsp; No. 07</div>
+    <h1>Giraffa<br><em>camelopardalis</em></h1>
+    <div class="subtitle">A portrait in the last light of the savanna.</div>
+  </header>
+
+  <aside class="specimen">
+    <div class="label">Specimen</div>
+    <div class="line"></div>
+    <div class="value">Adult male · 5.8 m</div>
+    <div class="latin">Serengeti Plains, Tanzania</div>
+  </aside>
+
+  <footer class="footer">
+    <div class="hint"><span class="mouse"></span><span class="hint-desktop">Drag to orbit &nbsp; / &nbsp; Scroll to move closer</span><span class="hint-touch">Drag to orbit &nbsp; / &nbsp; Pinch to move closer</span></div>
+    <div class="coordinates"><b>02° 19′ S &nbsp; 34° 50′ E</b>Golden hour · 18:42</div>
+  </footer>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-sun"></div>
+      <div class="loader-word">Giraffa<span>Entering the savanna</span></div>
+    </div>
+  </div>
+
+  <script src="three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

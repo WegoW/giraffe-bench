@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GiraffeBench re-run — DeepSeek V4.1 Flash × OpenCode</title>
+  <meta name="description" content="Four runs of the c't 3003 GiraffeBench 1.0 prompt with DeepSeek V4.1 Flash, High and Max reasoning, built in OpenCode Desktop on an OpenCode Go subscription.">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e0a53a'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%236d3a17'/%3E%3Ccircle cx='22' cy='14' r='3' fill='%236d3a17'/%3E%3Ccircle cx='14' cy='23' r='4' fill='%236d3a17'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>GiraffeBench <em>re-run</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#prompt">Prompt</a>
+      <a href="#runs">Runs</a>
+      <a href="#method">Method</a>
+      <a class="nav-out" href="https://giraffebench.net/" target="_blank" rel="noopener">Official benchmark ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner">
+        <p class="eyebrow">GiraffeBench 1.0 <span>·</span> DeepSeek V4.1 Flash</p>
+        <h1 id="title">One prompt.<br><span class="grad">Four giraffes.</span></h1>
+        <p class="lead">
+          DeepSeek V4.1 Flash codes a walking giraffe in Three.js, twice at
+          <strong>High</strong> and twice at <strong>Max</strong> reasoning, on the
+          October&nbsp;17 and December&nbsp;14 snapshots. Built in
+          <strong>OpenCode Desktop</strong> on an <strong>OpenCode Go</strong> subscription.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#runs">See the four runs</a>
+          <a class="btn btn-ghost" href="https://giraffebench.net/" target="_blank" rel="noopener">
+            Official GiraffeBench by c't 3003 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ul class="hero-facts" aria-label="At a glance">
+          <li><span class="dot"></span> Same prompt as GiraffeBench 1.0</li>
+          <li><span class="dot"></span> One run per snapshot and effort</li>
+          <li><span class="dot"></span> No server, no build step — pure Three.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prompt-section" id="prompt" aria-labelledby="prompt-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The test</p>
+          <h2 id="prompt-title">The exact prompt</h2>
+          <p class="section-sub">
+            Every run started from this single message. It is word-for-word the
+            official GiraffeBench 1.0 prompt from c't 3003.
+          </p>
+        </div>
+
+        <figure class="prompt-card">
+          <div class="prompt-bar">
+            <span class="prompt-label">Prompt · GiraffeBench 1.0</span>
+            <button class="copy-btn" id="copy-prompt" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 4h10a2 2 0 0 1 2 2v10M6 8h10a2 2 0 0 1 2 2v10H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <blockquote id="prompt-text" lang="en">Build a realistic, walking giraffe in Three.js. It must run by opening index.html directly, with no server or build step. Aim for 2 hours; you'll be stopped at 3.</blockquote>
+          <figcaption>
+            Source of the prompt: <a href="https://giraffebench.net/" target="_blank" rel="noopener">giraffebench.net</a>
+            — the AI benchmark by c't 3003.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="runs" aria-labelledby="runs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Results</p>
+          <h2 id="runs-title">Four runs, side by side</h2>
+          <p class="section-sub">
+            Old snapshot is 17 October 2026 (<code>1017</code>), new is
+            14 December 2026 (<code>1214</code>). Times and token rates are
+            what OpenCode reported in each run's README.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <a class="thumb" href="deepseek-v4.1-flash-1017-high/index.html" aria-label="Run the 1017 High giraffe">
+              <img src="assets/thumbs/deepseek-v4.1-flash-1017-high.jpg" alt="Giraffe rendered by DeepSeek V4.1 Flash, 17 October snapshot, High reasoning" width="960" height="540">
+              <span class="thumb-tag">17 Oct 2026</span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>DeepSeek V4.1 Flash</h3>
+                <span class="pill">High</span>
+              </div>
+              <p class="card-note">Single-page build with an IK-paced walk, acacia trees and a golden-hour haze. Vendored Three.js, zero requests.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>46 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>108 <small>tok/s</small></dd></div>
+              </dl>
+              <a class="card-link" href="deepseek-v4.1-flash-1017-high/index.html">Run the giraffe <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="thumb" href="deepseek-v4.1-flash-1017-max/index.html" aria-label="Run the 1017 Max giraffe">
+              <img src="assets/thumbs/deepseek-v4.1-flash-1017-max.jpg" alt="Giraffe portrait rendered by DeepSeek V4.1 Flash, 17 October snapshot, Max reasoning" width="960" height="540">
+              <span class="thumb-tag">17 Oct 2026</span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>DeepSeek V4.1 Flash</h3>
+                <span class="pill pill-max">Max</span>
+              </div>
+              <p class="card-note">Procedural reticulated coat, endless 42 m recycling chunks, cinematic camera presets and a VSM shadow pass.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>91 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>87 <small>tok/s</small></dd></div>
+              </dl>
+              <a class="card-link" href="deepseek-v4.1-flash-1017-max/index.html">Run the giraffe <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="thumb" href="deepseek-v4.1-flash-1214-high/index.html" aria-label="Run the 1214 High giraffe">
+              <img src="assets/thumbs/deepseek-v4.1-flash-1214-high.jpg" alt="Giraffe in a savanna rendered by DeepSeek V4.1 Flash, 14 December snapshot, High reasoning" width="960" height="540">
+              <span class="thumb-tag">14 Dec 2026</span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>DeepSeek V4.1 Flash</h3>
+                <span class="pill">High</span>
+              </div>
+              <p class="card-note">Four camera presets, a pace slider and a loading card. Coat, savanna, sky and interface are generated at load time.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>67 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>136 <small>tok/s</small></dd></div>
+              </dl>
+              <a class="card-link" href="deepseek-v4.1-flash-1214-high/index.html">Run the giraffe <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="thumb thumb-empty" href="deepseek-v4.1-flash-1214-max/index.html" aria-label="Run the 1214 Max giraffe">
+              <span class="thumb-fallback-text" aria-hidden="true">1214 <em>Max</em></span>
+              <span class="thumb-tag">14 Dec 2026</span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>DeepSeek V4.1 Flash</h3>
+                <span class="pill pill-max">Max</span>
+              </div>
+              <p class="card-note">The heaviest build: four views, a pace slider, roughly 300 draw calls and about 560k triangles including shadows.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>126 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>161 <small>tok/s</small></dd></div>
+              </dl>
+              <a class="card-link" href="deepseek-v4.1-flash-1214-max/index.html">Run the giraffe <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th scope="col">Run</th>
+                <th scope="col">Snapshot</th>
+                <th scope="col">Effort</th>
+                <th scope="col" class="num">Time</th>
+                <th scope="col" class="num">Speed</th>
+                <th scope="col" class="num">Open</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td><code>1017</code> · 17 Oct 2026</td>
+                <td><span class="pill pill-sm">High</span> <span class="flag">shortest</span></td>
+                <td class="num">46 min</td>
+                <td class="num">108 tok/s</td>
+                <td class="num"><a href="deepseek-v4.1-flash-1017-high/index.html" aria-label="Open 1017 High giraffe">Run ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td><code>1017</code> · 17 Oct 2026</td>
+                <td><span class="pill pill-sm pill-max">Max</span></td>
+                <td class="num">91 min</td>
+                <td class="num">87 tok/s</td>
+                <td class="num"><a href="deepseek-v4.1-flash-1017-max/index.html" aria-label="Open 1017 Max giraffe">Run ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td><code>1214</code> · 14 Dec 2026</td>
+                <td><span class="pill pill-sm">High</span></td>
+                <td class="num">67 min</td>
+                <td class="num">136 tok/s</td>
+                <td class="num"><a href="deepseek-v4.1-flash-1214-high/index.html" aria-label="Open 1214 High giraffe">Run ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td><code>1214</code> · 14 Dec 2026</td>
+                <td><span class="pill pill-sm pill-max">Max</span> <span class="flag">fastest</span></td>
+                <td class="num">126 min</td>
+                <td class="num">161 tok/s</td>
+                <td class="num"><a href="deepseek-v4.1-flash-1214-max/index.html" aria-label="Open 1214 Max giraffe">Run ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="wrap method-grid">
+        <div class="section-head">
+          <p class="kicker">How this was made</p>
+          <h2 id="method-title">A private re-run, not a ranking</h2>
+        </div>
+        <div class="method-text">
+          <p>
+            All four giraffes were built in the <strong>OpenCode Desktop app</strong> on an
+            <strong>OpenCode Go subscription</strong>, one fresh run per snapshot and effort
+            level. Nothing was edited afterwards.
+          </p>
+          <p>
+            Each demo is a self-contained Three.js scene that opens from its own
+            <code>index.html</code> with no server, no build step and no network requests.
+            The durations and token rates are the figures OpenCode reported, taken from
+            the README inside each run folder.
+          </p>
+          <p>
+            This is a personal re-run of the benchmark. The official leaderboard,
+            more models and the c't 3003 video are at
+            <a href="https://giraffebench.net/" target="_blank" rel="noopener">giraffebench.net</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>GiraffeBench re-run · DeepSeek V4.1 Flash × OpenCode Desktop · December 2026</p>
+      <p class="footer-links">
+        <a href="https://giraffebench.net/" target="_blank" rel="noopener">Official GiraffeBench</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/WegoW/giraffe-bench" target="_blank" rel="noopener">Source</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/landing.js"></script>
+</body>
+</html>
