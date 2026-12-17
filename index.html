@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GiraffeBench re-run — DeepSeek V4.1 Flash × OpenCode</title>
-  <meta name="description" content="Four runs of the c't 3003 GiraffeBench 1.0 prompt with DeepSeek V4.1 Flash, High and Max reasoning, built in OpenCode Desktop on an OpenCode Go subscription.">
+  <title>GiraffeBench re-run — DeepSeek V4.1 Flash &amp; Muse Ember 1.1 × OpenCode</title>
+  <meta name="description" content="Six runs of the c't 3003 GiraffeBench 1.0 prompt with DeepSeek V4.1 Flash and Muse Ember 1.1, High and Max reasoning, built in OpenCode Desktop on an OpenCode Go subscription.">
   <meta name="theme-color" content="#0b0907">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e0a53a'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%236d3a17'/%3E%3Ccircle cx='22' cy='14' r='3' fill='%236d3a17'/%3E%3Ccircle cx='14' cy='23' r='4' fill='%236d3a17'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/landing.css">
@@ -26,16 +26,17 @@
   <main id="top">
     <section class="hero" aria-labelledby="title">
       <div class="hero-inner">
-        <p class="eyebrow">GiraffeBench 1.0 <span>·</span> DeepSeek V4.1 Flash</p>
-        <h1 id="title">One prompt.<br><span class="grad">Four giraffes.</span></h1>
+        <p class="eyebrow">GiraffeBench 1.0 <span>·</span> DeepSeek V4.1 Flash + Muse Ember 1.1</p>
+        <h1 id="title">One prompt.<br><span class="grad">Six giraffes.</span></h1>
         <p class="lead">
-          DeepSeek V4.1 Flash codes a walking giraffe in Three.js, twice at
-          <strong>High</strong> and twice at <strong>Max</strong> reasoning, on the
-          October&nbsp;17 and December&nbsp;14 versions. Built in
+          DeepSeek V4.1 Flash and Muse Ember 1.1 code a walking giraffe in Three.js.
+          DeepSeek runs twice at <strong>High</strong> and twice at <strong>Max</strong> reasoning,
+          on the October&nbsp;17 and December&nbsp;14 versions. Muse Ember 1.1 runs once at
+          <strong>High</strong> and once at <strong>Max</strong>. Built in
           <strong>OpenCode Desktop</strong> on an <strong>OpenCode Go</strong> subscription.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#runs">See the four runs</a>
+          <a class="btn btn-primary" href="#runs">See the six runs</a>
           <a class="btn btn-ghost" href="https://giraffebench.net/" target="_blank" rel="noopener">
             Official GiraffeBench by c't 3003 <span aria-hidden="true">↗</span>
           </a>
@@ -80,11 +81,11 @@
       <div class="wrap">
         <div class="section-head">
           <p class="kicker">Results</p>
-          <h2 id="runs-title">Four runs, side by side</h2>
+          <h2 id="runs-title">Six runs, side by side</h2>
           <p class="section-sub">
-            Old version is 17 October 2026 (<code>1017</code>), new is
-            14 December 2026 (<code>1214</code>). Times and token rates are
-            what OpenCode reported in each run's README.
+            Old DeepSeek version is 17 October 2026 (<code>1017</code>), new is
+            14 December 2026 (<code>1214</code>). Muse Ember 1.1 was run on 17 December 2026.
+            Times and token rates are what OpenCode reported in each run's README.
           </p>
         </div>
 
@@ -164,6 +165,44 @@
               </dl>
             </div>
           </article>
+
+          <article class="card">
+            <a class="thumb" href="muse-ember-1.1-high/index.html" aria-label="Run the Muse Ember 1.1 High giraffe">
+              <img src="assets/thumbs/muse-ember-1.1-high.jpg" alt="Giraffe rendered by Muse Ember 1.1, High reasoning" width="960" height="540">
+              <span class="thumb-tag">17 Dec 2026</span>
+              <span class="play" aria-hidden="true"></span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Muse Ember 1.1</h3>
+                <span class="pill">High</span>
+              </div>
+              <p class="card-note">Masai giraffe in one HTML file, with FABRIK IK pacing, 380 grass clumps, camera presets and anatomy labels. Three.js 0.160 from unpkg at runtime.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>8 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>378 <small>tok/s</small></dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card">
+            <a class="thumb" href="muse-ember-1.1-max/index.html" aria-label="Run the Muse Ember 1.1 Max giraffe">
+              <img src="assets/thumbs/muse-ember-1.1-max.jpg" alt="Giraffe rendered by Muse Ember 1.1, Max reasoning" width="960" height="540">
+              <span class="thumb-tag">17 Dec 2026</span>
+              <span class="play" aria-hidden="true"></span>
+            </a>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>Muse Ember 1.1</h3>
+                <span class="pill pill-max">Max</span>
+              </div>
+              <p class="card-note">Reticulated giraffe with a bump-mapped coat, 850 grass clumps, six camera presets, a live footfall panel and light presets. Three.js 0.160 from jsDelivr at runtime.</p>
+              <dl class="stats">
+                <div><dt>Time</dt><dd>8 <small>min</small></dd></div>
+                <div><dt>Speed</dt><dd>344 <small>tok/s</small></dd></div>
+              </dl>
+            </div>
+          </article>
         </div>
 
         <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
@@ -182,7 +221,7 @@
               <tr>
                 <th scope="row">DeepSeek V4.1 Flash 1017</th>
                 <td><code>1017</code> · 17 Oct 2026</td>
-                <td><span class="pill pill-sm">High</span> <span class="flag">shortest</span></td>
+                <td><span class="pill pill-sm">High</span></td>
                 <td class="num">46 min</td>
                 <td class="num">108 tok/s</td>
                 <td class="num"><a href="deepseek-v4.1-flash-1017-high/index.html" aria-label="Open 1017 High giraffe">Open ↗</a></td>
@@ -206,10 +245,26 @@
               <tr>
                 <th scope="row">DeepSeek V4.1 Flash 1214</th>
                 <td><code>1214</code> · 14 Dec 2026</td>
-                <td><span class="pill pill-sm pill-max">Max</span> <span class="flag">fastest</span></td>
+                <td><span class="pill pill-sm pill-max">Max</span></td>
                 <td class="num">126 min</td>
                 <td class="num">161 tok/s</td>
                 <td class="num"><a href="deepseek-v4.1-flash-1214-max/index.html" aria-label="Open 1214 Max giraffe">Open ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Muse Ember 1.1</th>
+                <td>1.1 · 17 Dec 2026</td>
+                <td><span class="pill pill-sm">High</span> <span class="flag">shortest</span> <span class="flag">fastest</span></td>
+                <td class="num">8 min</td>
+                <td class="num">378 tok/s</td>
+                <td class="num"><a href="muse-ember-1.1-high/index.html" aria-label="Open Muse Ember 1.1 High giraffe">Open ↗</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Muse Ember 1.1</th>
+                <td>1.1 · 17 Dec 2026</td>
+                <td><span class="pill pill-sm pill-max">Max</span></td>
+                <td class="num">8 min</td>
+                <td class="num">344 tok/s</td>
+                <td class="num"><a href="muse-ember-1.1-max/index.html" aria-label="Open Muse Ember 1.1 Max giraffe">Open ↗</a></td>
               </tr>
             </tbody>
           </table>
@@ -225,13 +280,15 @@
         </div>
         <div class="method-text">
           <p>
-            All four giraffes were built in the <strong>OpenCode Desktop app</strong> on an
+            All six giraffes were built in the <strong>OpenCode Desktop app</strong> on an
             <strong>OpenCode Go subscription</strong>, one fresh run per version and effort
             level. Nothing was edited afterwards.
           </p>
           <p>
             Each demo is a self-contained Three.js scene that opens from its own
-            <code>index.html</code> with no server, no build step and no network requests.
+            <code>index.html</code> with no server and no build step. The four DeepSeek runs
+            vendor Three.js locally, so they also work offline. The two Muse Ember 1.1 runs
+            load Three.js 0.160 from a CDN at runtime, so they need an internet connection.
             The durations and token rates are the figures OpenCode reported, taken from
             the README inside each run folder.
           </p>
@@ -247,7 +304,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>GiraffeBench re-run · DeepSeek V4.1 Flash × OpenCode Desktop · December 2026</p>
+      <p>GiraffeBench re-run · DeepSeek V4.1 Flash + Muse Ember 1.1 × OpenCode Desktop · December 2026</p>
       <p class="footer-links">
         <a href="https://giraffebench.net/" target="_blank" rel="noopener">Official GiraffeBench</a>
         <span aria-hidden="true">·</span>
